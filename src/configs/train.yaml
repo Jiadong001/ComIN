@@ -1,0 +1,37 @@
+# === Data settings ===
+pkl_dir: ../data_preparation/pkls
+interaction_types:
+  - protein-protein
+  - protein-peptide
+  - protein-smallmolecule
+vocab_path: vocab/atom_vocab.json
+vocab_size: -1
+
+# === Model settings ===
+egnn_type: visnet
+n_output_dim: 160
+n_hidden_dim: 160
+n_layers: 6
+
+# === Graph construction ===
+radius_cutoff: 4.5
+max_num_neighbors: 16
+max_num_nodes: 1000
+
+# === Training settings ===
+ckpt_dir: ../ckpts/default
+batch_size: 64
+lr: 0.0001
+n_epochs: 100
+patience: 6
+noise_std: 0.2
+keep_ratio: 0.9
+temperature: 0.07
+
+# === Testing settings ===
+ckpt_path: ''
+n_evals: 5
+
+# === Misc settings ===
+seed: 42
+device: cuda:3  # fallback to 'cpu' if not available

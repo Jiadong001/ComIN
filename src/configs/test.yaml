@@ -1,0 +1,38 @@
+# === Data settings ===
+pkl_dir: ../data_preparation/pkls
+interaction_types:
+  # - protein-protein
+  - protein-peptide
+  # - protein-smallmolecule
+vocab_path: vocab/atom_vocab.json
+vocab_size: -1
+testsets:
+  - Test
+  # - Test_2
+  # - Test-relax
+  # - Test_2-relax
+  # - Test-esmfold
+  # - Test_2-esmfold
+
+# === Model settings ===
+egnn_type: visnet
+n_output_dim: 160
+n_hidden_dim: 160
+n_layers: 6
+
+# === Graph construction ===
+radius_cutoff: 4.5
+max_num_neighbors: 16
+max_num_nodes: 1000
+
+# === Testing settings ===
+ckpt_path: '../ckpts/default/visnet_6layers_160dim_160hidden_16neighbors/lr0.0001_bs64_noise0.2_ratio0.9/best_model.pt'
+n_evals: 5
+batch_size: [2]   # for classification
+# batch_size: [11, 21, 31, 41, 51]   # for ranking
+acc_topk: [1, 2]
+
+# === Misc settings ===
+seed: 42
+device: cuda:0  # fallback to 'cpu' if not available
+results_dir: './results/default/propep'
