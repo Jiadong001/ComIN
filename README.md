@@ -31,7 +31,7 @@ pip install matplotlib seaborn jupyter notebook
 # Structural tools
 pip install freesasa
 conda install mmseqs2=17.* -c conda-forge -c bioconda
-
+pip install rdkit-pypi==2022.9.5
 ```
 
 ## 📊 Data
@@ -79,20 +79,23 @@ bash test.sh
 
 ### Downstream Applications
 
-We provide notebooks in `notebooks` for specialized evaluations:
+We provide notebooks in `downstream_tasks` folder for specialized evaluations:
 
-* **Protein-small molecule**: Pocket classification & Virtual screening (LIT-PCBA).
+1. **Protein-small molecule**
+    - Pocket classification: [`classify_mol_pocket.ipynb`](downstream_tasks/classify_mol_pocket.ipynb)
+    - Virtual screening (LIT-PCBA): [`vs-pcba.ipynb`](downstream_tasks/vs-pcba.ipynb)
 
-* **Peptide-HLA**: Binding prediction (HLA3DB).
+2. **Protein-peptide**
+    - **Peptide-HLA** binding prediction (HLA3DB): [`classify-HLA3DB.ipynb`](downstream_tasks/classify-HLA3DB.ipynb)
+    - **Cyclic peptide** target region prediction (CPset): [`rank-nontarget_CPSet.ipynb`](downstream_tasks/rank-nontarget_CPSet.ipynb)
 
-* **Protein-cyclic peptide**: Target region prediction (CPset).
-
-* **Antibody-antigen**: Antibody-specific epitope identification (SAbDab).
+3. **Protein-protein**
+    - **Antibody-antigen** epitope identification (SAbDab): [`rank-nonepi_SAbDab.ipynb`](downstream_tasks/rank-nonepi_SAbDab.ipynb)
 
 
 To-do list:
 
-- [] upload `downstream_data` and notebooks
+- [] upload an example (extract interface & score)
 
 
 <!-- ## 📝 Citation

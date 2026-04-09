@@ -1,4 +1,4 @@
-# 📊 Main Datasets
+# Main Datasets
 
 This directory contains the preprocessed interface data derived from the **Q-BioLiP** database, used for training and evaluating **ComIN**.
 
@@ -21,7 +21,7 @@ tar -zxvf pkls_large.tar.gz -C ./
 
 Each `.pkl` file contains a list of dictionaries, where each entry includes the atomic coordinates, types, and interaction labels for receptor-ligand pairs.
 
-## 📂 Structure
+## 📂 Folder structure
 
 ```text
 data_preparation/
@@ -38,5 +38,6 @@ data_preparation/
 │   ├── test.pkl
 │   └── ...
 │
-└── README.md
+├── README.md
+└── ...
 ```
