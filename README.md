@@ -93,10 +93,6 @@ We provide notebooks in `downstream_tasks` folder for specialized evaluations:
     - **Antibody-antigen** epitope identification (SAbDab): [`rank-nonepi_SAbDab.ipynb`](downstream_tasks/rank-nonepi_SAbDab.ipynb)
 
 
-To-do list:
-
-- [] upload an example (extract interface & score)
-
 
 <!-- ## 📝 Citation
 
