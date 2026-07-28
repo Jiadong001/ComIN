@@ -9,6 +9,7 @@
 ## 🛠️ Dependency
 
 You can install the environment using `env.yaml`/`requirements.txt` or manually follow these steps:
+- Installing the packages will take ~20 minutes with an internet speed of 24 Mbps.
 
 ```bash
 # Create and activate environment
@@ -16,7 +17,7 @@ conda create -n graph python=3.8
 conda activate graph
 
 # Basic packages
-pip install pandas==2.0.3 numpy==1.24.4 scikit-learn tqdm
+pip install pandas==2.0.3 numpy==1.24.4 scikit-learn tqdm scipy==1.10.1 biopython==1.81
 
 # PyTorch (CUDA 11.8)
 pip install torch==2.1.1+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
@@ -34,7 +35,11 @@ conda install mmseqs2=17.* -c conda-forge -c bioconda
 pip install rdkit-pypi==2022.9.5
 ```
 
-## 📊 Data
+**Hardware and software requirements:**
+
+ComIN is Linux-compatible (tested on Ubuntu 18.04) and can be reproduced on a standard computer with a single modern GPU (e.g., 24GB VRAM).
+
+## 🧬 Data
 
 **Main Datasets**
 
@@ -66,7 +71,7 @@ Trained weights are stored in the `ckpts` directory.
 
 
 
-## 🧪 Evaluation
+## 📊 Evaluation
 
 ### General Interaction Prediction
 
@@ -76,6 +81,8 @@ To evaluate the model on the Test sets:
 cd src/scripts
 bash test.sh
 ```
+
+- It will take ~2 minutes to run the evaluation for protein--peptide and obtain AUROC/AUPR results.
 
 ### Downstream Applications
 
@@ -91,6 +98,13 @@ We provide notebooks in `downstream_tasks` folder for specialized evaluations:
 
 3. **Protein-protein**
     - **Antibody-antigen** epitope identification (SAbDab): [`rank-nonepi_SAbDab.ipynb`](downstream_tasks/rank-nonepi_SAbDab.ipynb)
+
+
+
+<!-- ## 🧪 ComINdex -- A Vector Database of Biomolecular Interfaces with ComIN-generated Emdeddings
+![overview_comindex](./assets/overview_comindex.jpg)
+- Web server: 
+- Or you could clone the [ComINdex-server](https://github.com/Jiadong001/ComINdex-server) repository and deploy the service on your local host. -->
 
 
 
