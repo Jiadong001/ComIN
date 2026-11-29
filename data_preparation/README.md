@@ -29,7 +29,7 @@ data_preparation/
 ├── pkls/
 │   ├── train.pkl
 │   ├── val.pkl
-│   ├── test.pkl
+│   ├── test.pkl                # i.e., Test_1 set
 │   └── ...
 │
 ├── pkls_large/
@@ -37,6 +37,13 @@ data_preparation/
 │   ├── val.pkl
 │   ├── test.pkl
 │   └── ...
+│
+├── csvs/
+│   ├── all_data_split.csv      # Split of Q-BioLiP Main set (before 2024-05-31; sequence non-redundant)
+│   │                           # `Test` is used for Test_1 set
+│   │
+│   └── external_split.csv      # Split of Q-BioLiP Weekly-update set (2024-05-31 ~ 2025-05-30)
+│                               # `External` is used for Test_2 set
 │
 ├── README.md
 └── ...

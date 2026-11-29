@@ -21,6 +21,7 @@ pip install pandas==2.0.3 numpy==1.24.4 scikit-learn tqdm scipy==1.10.1 biopytho
 
 # PyTorch (CUDA 11.8)
 pip install torch==2.1.1+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
+pip install pytorch-lightning==2.4.0
 
 # PyG extensions
 pip install torch_scatter torch_cluster -f https://pytorch-geometric.com/whl/torch-2.1.1+cu118.html
@@ -101,16 +102,19 @@ We provide notebooks in `downstream_tasks` folder for specialized evaluations:
 
 
 
-<!-- ## 🧪 ComINdex -- A Vector Database of Biomolecular Interfaces with ComIN-generated Emdeddings
+## 🧪 ComINdex - A search engine with ComIN embeddings
 ![overview_comindex](./assets/overview_comindex.jpg)
-- Web server: 
-- Or you could clone the [ComINdex-server](https://github.com/Jiadong001/ComINdex-server) repository and deploy the service on your local host. -->
+
+ComINdex is a million-scale vector database of biomolecular interfaces with ComIN-generated embeddings (representations), enabling sub-millisecond retrieval of interacting interfaces. Given a known target interface, it can discover potential binders via similarity search. 
+
+😁 Try it on our web server: [http://www.ustc-ai4immu.com/comindex](http://www.ustc-ai4immu.com/comindex)
+<!-- - Or you could clone the [ComINdex-server](https://github.com/Jiadong001/ComINdex-server) repository and deploy the service on your local host. -->
 
 
 
 <!-- ## 📝 Citation
 
-If you find our work useful, please cite:
+If you find our work useful, please consider citing:
 
 ```latex
 @article{Lu2025ComIN,
@@ -120,3 +124,15 @@ If you find our work useful, please cite:
   year={2026}
 ```
 } -->
+
+
+
+## 👍 Acknowledgements
+
+We thank the developers and maintainers of the public biological databases and datasets that enabled this work, including:
+
+- [Q-BioLiP database](https://yanglab.qd.sdu.edu.cn/Q-BioLiP/Download/)
+- [LIT-PCBA benchmark data](http://drugdesign.unistra.fr/LIT-PCBA)
+- [HLA3DB](https://hla3db.research.chop.edu/)
+- [CPSet](https://github.com/huifengzhao/CPSet)
+- [SAbDab](https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabdab)
