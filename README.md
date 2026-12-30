@@ -2,13 +2,14 @@
 
 ## 🖼️ Overview of ComIN
 
-**ComIN** is a universal framework that learns biomolecular interface representations via contrastive learning on interface atom graphs, jointly trained on **protein-protein, protein-peptide, and protein-small molecule interactions**. ComIN uses a geometry-aware VisNet encoder to extract invariant representations from atomic graphs of receptor-ligand interfaces, optimized via InfoNCE loss to discriminate binding patterns.
+**ComIN** is a universal framework that learns biomolecular interface representations via contrastive learning on interface atom graphs, jointly trained on **protein-protein, protein-[peptide](https://beta.nih.gov/genetics-glossary/Peptide), and protein-small molecule interactions**. ComIN uses a geometry-aware VisNet encoder to extract invariant representations from atomic graphs of receptor-ligand interfaces, optimized via InfoNCE loss to discriminate binding patterns.
 
 ![overview](./assets/overview_comin.jpg)
 
 ## 🛠️ Dependency
 
 You can install the environment using `env.yaml`/`requirements.txt` or manually follow these steps:
+- Installing the packages will take ~20 minutes with an internet speed of 24 Mbps.
 
 ```bash
 # Create and activate environment
@@ -16,10 +17,11 @@ conda create -n graph python=3.8
 conda activate graph
 
 # Basic packages
-pip install pandas==2.0.3 numpy==1.24.4 scikit-learn tqdm
+pip install pandas==2.0.3 numpy==1.24.4 scikit-learn tqdm scipy==1.10.1 biopython==1.81
 
 # PyTorch (CUDA 11.8)
 pip install torch==2.1.1+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
+pip install pytorch-lightning==2.4.0
 
 # PyG extensions
 pip install torch_scatter torch_cluster -f https://pytorch-geometric.com/whl/torch-2.1.1+cu118.html
@@ -34,7 +36,11 @@ conda install mmseqs2=17.* -c conda-forge -c bioconda
 pip install rdkit-pypi==2022.9.5
 ```
 
-## 📊 Data
+**Hardware and software requirements:**
+
+ComIN is Linux-compatible (tested on Ubuntu 18.04) and can be reproduced on a standard computer with a single modern GPU (e.g., 24GB VRAM).
+
+## 🧬 Data
 
 **Main Datasets**
 
@@ -66,7 +72,7 @@ Trained weights are stored in the `ckpts` directory.
 
 
 
-## 🧪 Evaluation
+## 📊 Evaluation
 
 ### General Interaction Prediction
 
@@ -76,6 +82,8 @@ To evaluate the model on the Test sets:
 cd src/scripts
 bash test.sh
 ```
+
+- It will take ~2 minutes to run the evaluation for protein--peptide and obtain AUROC/AUPR results.
 
 ### Downstream Applications
 
@@ -93,14 +101,20 @@ We provide notebooks in `downstream_tasks` folder for specialized evaluations:
     - **Antibody-antigen** epitope identification (SAbDab): [`rank-nonepi_SAbDab.ipynb`](downstream_tasks/rank-nonepi_SAbDab.ipynb)
 
 
-To-do list:
 
-- [] upload an example (extract interface & score)
+## 🧪 ComINdex - A search engine with ComIN embeddings
+![overview_comindex](./assets/overview_comindex.jpg)
+
+ComINdex is a million-scale vector database of biomolecular interfaces with ComIN-generated embeddings (representations), enabling sub-millisecond retrieval of interacting interfaces. Given a known target interface, it can discover potential binders via similarity search. 
+
+😁 Try it on our web server: [http://www.ustc-ai4immu.com/comindex](http://www.ustc-ai4immu.com/comindex)
+<!-- - Or you could clone the [ComINdex-server](https://github.com/Jiadong001/ComINdex-server) repository and deploy the service on your local host. -->
+
 
 
 <!-- ## 📝 Citation
 
-If you find our work useful, please cite:
+If you find our work useful, please consider citing:
 
 ```latex
 @article{Lu2025ComIN,
@@ -110,3 +124,15 @@ If you find our work useful, please cite:
   year={2026}
 ```
 } -->
+
+
+
+## 👍 Acknowledgements
+
+We thank the developers and maintainers of the public biological databases and datasets that enabled this work, including:
+
+- [Q-BioLiP database](https://yanglab.qd.sdu.edu.cn/Q-BioLiP/Download/)
+- [LIT-PCBA benchmark data](http://drugdesign.unistra.fr/LIT-PCBA)
+- [HLA3DB](https://hla3db.research.chop.edu/)
+- [CPSet](https://github.com/huifengzhao/CPSet)
+- [SAbDab](https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabdab)
